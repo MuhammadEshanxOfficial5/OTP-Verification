@@ -1,5 +1,5 @@
     const CORRECT_CODE = "343434";
-    const OTP_DURATION_SECONDS = 180; // 3 minutes
+    const OTP_DURATION_SECONDS = 300; // 5 minutes
     const MAX_ATTEMPTS = 3;
 
     let soundEnabled = true;
@@ -335,7 +335,7 @@
       boxes.forEach((box) => box.classList.remove("active"));
       verifyBtn.disabled = true;
       statusMsg.className = "status-msg status-error";
-      statusMsg.textContent = "OTP expired after 3 minutes. Click Resend for a new code.";
+      statusMsg.textContent = "OTP expired after 5 minutes. Click Resend for a new code.";
       updateInspector(hiddenInput.value);
       playTone("error");
     }
