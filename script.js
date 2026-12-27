@@ -13,6 +13,7 @@
   const resendMessage = document.getElementById('resend-message');
   const verificationView = document.getElementById('verification-view');
   const successView = document.getElementById('success-view');
+  const siteShell = document.querySelector('.site-shell');
   const celebrationLayer = document.getElementById('celebration-layer');
   const toast = document.getElementById('toast');
   const clock = document.getElementById('live-clock');
@@ -23,6 +24,7 @@
   let verifying = false;
   let toastTimeout;
   let audioContext;
+  let nextToneAt = 0;
   let timerInterval;
 
   function updateClock() {
@@ -79,6 +81,7 @@
     if (!enabled && audioContext) {
       audioContext.close();
       audioContext = undefined;
+      nextToneAt = 0;
     }
     if (enabled && !audioContext) {
       const AudioContextType = window.AudioContext || window.webkitAudioContext;
@@ -89,6 +92,7 @@
         return;
       }
       audioContext = new AudioContextType();
+      nextToneAt = 0;
       audioContext.resume().catch(() => {
         setAudioEnabled(false);
         showToast('Sound could not be enabled in this browser.', true);
@@ -97,18 +101,36 @@
   }
 
   function playTone(frequency, duration) {
-    if (!audioContext || audioContext.state !== 'running') return;
+    if (document.getElementById('sound-toggle').getAttribute('aria-pressed') !== 'true') return;
+
+    if (!audioContext) {
+      const AudioContextType = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextType) return;
+      audioContext = new AudioContextType();
+    }
+
+    if (audioContext.state !== 'running') {
+      audioContext.resume().then(() => {
+        playTone(frequency, duration);
+      }).catch(() => {
+        showToast('Sound could not be enabled in this browser.', true);
+      });
+      return;
+    }
+
     const oscillator = audioContext.createOscillator();
     const volume = audioContext.createGain();
     oscillator.type = 'sine';
     oscillator.frequency.value = frequency;
-    volume.gain.setValueAtTime(0.0001, audioContext.currentTime);
-    volume.gain.exponentialRampToValueAtTime(0.045, audioContext.currentTime + 0.02);
-    volume.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + duration);
+    const startAt = Math.max(audioContext.currentTime, nextToneAt);
+    nextToneAt = startAt + duration + 0.015;
+    volume.gain.setValueAtTime(0.0001, startAt);
+    volume.gain.exponentialRampToValueAtTime(0.035, startAt + 0.012);
+    volume.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
     oscillator.connect(volume);
     volume.connect(audioContext.destination);
-    oscillator.start();
-    oscillator.stop(audioContext.currentTime + duration);
+    oscillator.start(startAt);
+    oscillator.stop(startAt + duration);
   }
 
   function setToggle(button, isActive, className) {
@@ -135,6 +157,7 @@
         Array.from(enteredDigits).forEach((digit, offset) => {
           inputs[index + offset].value = digit;
           inputs[index + offset].classList.add('is-filled');
+          playTone(520 + (index + offset) * 65, 0.055);
         });
         const nextIndex = index + enteredDigits.length;
         if (nextIndex < inputs.length) inputs[nextIndex].focus();
@@ -144,6 +167,7 @@
       const digit = digits.slice(-1);
       input.value = digit;
       input.classList.toggle('is-filled', Boolean(digit));
+      if (digit) playTone(520 + index * 65, 0.055);
       if (digit && index < inputs.length - 1) inputs[index + 1].focus();
     });
 
@@ -167,6 +191,7 @@
       Array.from(digits).forEach((digit, digitIndex) => {
         inputs[digitIndex].value = digit;
         inputs[digitIndex].classList.add('is-filled');
+        playTone(520 + digitIndex * 65, 0.055);
       });
       inputs[Math.min(digits.length, inputs.length - 1)].focus();
     });
@@ -204,6 +229,7 @@
         window.clearInterval(timerInterval);
         verificationView.hidden = true;
         successView.hidden = false;
+        siteShell.classList.add('is-celebrating');
         setToggle(document.getElementById('matrix-toggle'), false, 'dot-matrix');
         setToggle(document.getElementById('orbit-toggle'), false, 'orbit-map');
         setAudioEnabled(false);
@@ -252,6 +278,7 @@
     celebrationLayer.replaceChildren();
     successView.hidden = true;
     verificationView.hidden = false;
+    siteShell.classList.remove('is-celebrating');
     retries = 0;
     retryCount.textContent = '0';
     expiresAt = Date.now() + DURATION_SECONDS * 1000;
@@ -317,6 +344,7 @@
 
   updateClock();
   renderTimer();
+  setToggle(document.getElementById('matrix-toggle'), true, 'dot-matrix');
   window.setInterval(updateClock, 1000);
   timerInterval = window.setInterval(renderTimer, 250);
 })();

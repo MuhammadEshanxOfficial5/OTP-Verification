@@ -19,8 +19,18 @@
         <span class="brand-name">GAMER <b>BEAST</b></span>
       </a>
       <div class="header-meta">
-        <span class="secure-label"><span class="status-dot"></span> SECURE SESSION</span>
         <time id="live-clock" class="live-clock" aria-label="Current date and time"></time>
+        <div class="experience-controls" aria-label="Display options">
+          <button id="matrix-toggle" class="utility-button" type="button" aria-pressed="true">
+            <span class="utility-glyph matrix-glyph" aria-hidden="true">⠿</span><span>Dot Matrix</span>
+          </button>
+          <button id="orbit-toggle" class="utility-button" type="button" aria-pressed="false">
+            <span class="utility-glyph orbit-glyph" aria-hidden="true">◎</span><span>Orbit Map</span>
+          </button>
+          <button id="sound-toggle" class="utility-button" type="button" aria-pressed="true">
+            <span class="utility-glyph sound-glyph" aria-hidden="true">♫</span><span>Sound <b id="sound-state">ON</b></span>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -29,7 +39,8 @@
         <div class="intro">
           <p class="eyebrow"><span class="eyebrow-line"></span> SECURE ACCESS <span class="eyebrow-line"></span></p>
           <h1 id="page-title">Verify Your Identity</h1>
-          <p class="intro-copy">A final checkpoint stands between you and what’s next.</p>
+          <p class="intro-copy">Enter the 5-digit demo code to complete verification.</p>
+          <p class="local-note intro-note"><span aria-hidden="true">◈</span> Local educational demo — no SMS or external authentication.</p>
         </div>
 
         <article class="verify-card">
@@ -73,7 +84,7 @@
               <span class="button-arrow" aria-hidden="true">→</span>
               <span class="button-spinner" aria-hidden="true"></span>
             </button>
-            <p class="local-note"><span aria-hidden="true">◈</span> Local educational demo — no SMS or external authentication.</p>
+            <p class="code-hint">Use the demo code provided for this local experience.</p>
           </form>
 
           <div class="card-footer">
@@ -83,17 +94,6 @@
           </div>
         </article>
 
-        <div class="experience-controls" aria-label="Display options">
-          <button id="matrix-toggle" class="utility-button" type="button" aria-pressed="false">
-            <span class="utility-glyph matrix-glyph" aria-hidden="true">⠿</span><span>Dot Matrix</span><span class="toggle-track"><span></span></span>
-          </button>
-          <button id="orbit-toggle" class="utility-button" type="button" aria-pressed="false">
-            <span class="utility-glyph orbit-glyph" aria-hidden="true">◎</span><span>Orbit Map</span><span class="toggle-track"><span></span></span>
-          </button>
-          <button id="sound-toggle" class="utility-button" type="button" aria-pressed="false">
-            <span class="utility-glyph sound-glyph" aria-hidden="true">♫</span><span>Sound <b id="sound-state">OFF</b></span><span class="toggle-track"><span></span></span>
-          </button>
-        </div>
         <p class="demo-password-hint">DEMO ACCESS CODE <span>55555</span></p>
       </section>
 
