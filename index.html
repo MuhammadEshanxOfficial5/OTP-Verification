@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080807">
+  <meta name="description" content="A secure, local OTP verification experience by Gamer Beast.">
+  <title>Gamer Beast | Secure Verification</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Gamer Beast home">
+        <span class="brand-mark" aria-hidden="true">GB</span>
+        <span class="brand-name">GAMER <b>BEAST</b></span>
+      </a>
+      <div class="header-meta">
+        <span class="secure-label"><span class="status-dot"></span> SECURE SESSION</span>
+        <time id="live-clock" class="live-clock" aria-label="Current date and time"></time>
+      </div>
+    </header>
+
+    <main>
+      <section id="verification-view" class="verification-view" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow"><span class="eyebrow-line"></span> SECURE ACCESS <span class="eyebrow-line"></span></p>
+          <h1 id="page-title">Verify Your Identity</h1>
+          <p class="intro-copy">A final checkpoint stands between you and what’s next.</p>
+        </div>
+
+        <article class="verify-card">
+          <div class="card-topline">
+            <div class="step-indicator"><span class="step-icon" aria-hidden="true">✦</span> IDENTITY CHECK</div>
+            <span class="demo-chip">DEMO MODE</span>
+          </div>
+
+          <div class="card-heading">
+            <div class="lock-emblem" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M7.5 10V7.25a4.5 4.5 0 0 1 9 0V10M6.5 10h11a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 18.5v-7A1.5 1.5 0 0 1 6.5 10Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 14v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h2>One last step</h2>
+              <p>Enter the 5-digit demo code to complete verification.</p>
+            </div>
+          </div>
+
+          <div class="session-strip">
+            <div class="session-detail"><span class="detail-icon" aria-hidden="true">◎</span><span>Secure verification</span></div>
+            <div class="session-stats">
+              <span class="stat-badge timer-badge"><span class="pulse-dot"></span><span id="timer" role="timer" aria-label="Time remaining">07:00</span></span>
+              <span class="stat-badge retry-badge">TRIES <b id="retry-count">0</b></span>
+            </div>
+          </div>
+
+          <form id="otp-form" novalidate>
+            <fieldset id="otp-fieldset" class="otp-fieldset">
+              <legend class="field-label">YOUR VERIFICATION CODE</legend>
+              <div class="otp-inputs" aria-label="Five-digit verification code">
+                <input class="otp-input" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="1" aria-label="Digit 1" required>
+                <input class="otp-input" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 2" required>
+                <input class="otp-input" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 3" required>
+                <input class="otp-input" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 4" required>
+                <input class="otp-input" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 5" required>
+              </div>
+            </fieldset>
+
+            <button id="verify-button" class="primary-button" type="submit">
+              <span class="button-label">Verify Code</span>
+              <span class="button-arrow" aria-hidden="true">→</span>
+              <span class="button-spinner" aria-hidden="true"></span>
+            </button>
+            <p class="local-note"><span aria-hidden="true">◈</span> Local educational demo — no SMS or external authentication.</p>
+          </form>
+
+          <div class="card-footer">
+            <span class="footer-caption">CODE NOT ARRIVING?</span>
+            <button id="resend-button" class="resend-button" type="button">Resend code <span aria-hidden="true">↗</span></button>
+            <span id="resend-message" class="resend-message" role="status" aria-live="polite"></span>
+          </div>
+        </article>
+
+        <div class="experience-controls" aria-label="Display options">
+          <button id="matrix-toggle" class="utility-button" type="button" aria-pressed="false">
+            <span class="utility-glyph matrix-glyph" aria-hidden="true">⠿</span><span>Dot Matrix</span><span class="toggle-track"><span></span></span>
+          </button>
+          <button id="orbit-toggle" class="utility-button" type="button" aria-pressed="false">
+            <span class="utility-glyph orbit-glyph" aria-hidden="true">◎</span><span>Orbit Map</span><span class="toggle-track"><span></span></span>
+          </button>
+          <button id="sound-toggle" class="utility-button" type="button" aria-pressed="false">
+            <span class="utility-glyph sound-glyph" aria-hidden="true">♫</span><span>Sound <b id="sound-state">OFF</b></span><span class="toggle-track"><span></span></span>
+          </button>
+        </div>
+        <p class="demo-password-hint">DEMO ACCESS CODE <span>55555</span></p>
+      </section>
+
+      <section id="success-view" class="success-view" aria-labelledby="success-title" hidden>
+        <div id="celebration-layer" class="celebration-layer" aria-hidden="true"></div>
+        <div class="success-card">
+          <div class="success-seal" aria-hidden="true"><span>✦</span></div>
+          <p class="success-kicker">ACCESS GRANTED <span>✧</span></p>
+          <h1 id="success-title">CONGRATULATIONS! <span class="title-emoji" aria-hidden="true">🎉</span></h1>
+          <div class="success-divider"><span></span> ✦ <span></span></div>
+          <h2>You Passed OTP-Verification!</h2>
+          <p class="success-copy">Your OTP Verification has been successfully completed.</p>
+          <div class="success-stamp"><span aria-hidden="true">✓</span> IDENTITY VERIFIED</div>
+          <p class="celebration-emojis" aria-label="Celebrate">🥳 <span>🪅</span> 🎊 <span>✨</span> 🌹 🎈 🎁 🎇</p>
+          <button id="again-button" class="secondary-button" type="button">Return to verification <span aria-hidden="true">↗</span></button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© <span id="year"></span> GAMER BEAST</span>
+      <span class="footer-separator">•</span>
+      <span>CRAFTED FOR YOUR PEACE OF MIND</span>
+    </footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
